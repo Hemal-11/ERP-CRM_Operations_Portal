@@ -3,11 +3,14 @@ import { useParams } from "react-router-dom";
 import * as challansApi from "../../api/challans.api";
 import { Challan } from "../../types";
 import { useAuth } from "../../context/AuthContext";
+import { useToast } from "../../context/ToastContext";
 import { canManageChallans } from "../../utils/permissions";
+import { Spinner } from "../../components/common/Spinner";
 
 export function ChallanDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { user } = useAuth();
+  const { showToast } = useToast();
   const [challan, setChallan] = useState<Challan | null>(null);
   const [loading, setLoading] = useState(true);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -31,11 +34,13 @@ export function ChallanDetailPage() {
     try {
       await challansApi.confirmChallan(id);
       await reload();
+      showToast("Challan confirmed — stock updated ✅", "success");
     } catch (err: unknown) {
       const message =
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ??
         "Failed to confirm challan.";
       setActionError(message);
+      showToast(message, "error");
     } finally {
       setActing(false);
     }
@@ -48,17 +53,19 @@ export function ChallanDetailPage() {
     try {
       await challansApi.cancelChallan(id);
       await reload();
+      showToast("Challan cancelled", "info");
     } catch (err: unknown) {
       const message =
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ??
         "Failed to cancel challan.";
       setActionError(message);
+      showToast(message, "error");
     } finally {
       setActing(false);
     }
   }
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <Spinner label="Loading challan..." />;
   if (!challan) return <p>Challan not found.</p>;
 
   const canManage = canManageChallans(user?.role);

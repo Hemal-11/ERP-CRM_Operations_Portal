@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
+import { ToastProvider } from "./context/ToastContext";
 import { ProtectedRoute } from "./routes/ProtectedRoute";
 import { AppLayout } from "./components/layout/AppLayout";
 import { LoginPage } from "./pages/Login";
@@ -17,32 +18,34 @@ import { ChallanDetailPage } from "./pages/challans/ChallanDetailPage";
 export function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
+      <ToastProvider>
+        <AuthProvider>
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
 
-          <Route element={<ProtectedRoute />}>
-            <Route element={<AppLayout />}>
-              <Route path="/" element={<DashboardPage />} />
+            <Route element={<ProtectedRoute />}>
+              <Route element={<AppLayout />}>
+                <Route path="/" element={<DashboardPage />} />
 
-              <Route path="/customers" element={<CustomerListPage />} />
-              <Route path="/customers/new" element={<CustomerFormPage />} />
-              <Route path="/customers/:id" element={<CustomerDetailPage />} />
-              <Route path="/customers/:id/edit" element={<CustomerFormPage />} />
+                <Route path="/customers" element={<CustomerListPage />} />
+                <Route path="/customers/new" element={<CustomerFormPage />} />
+                <Route path="/customers/:id" element={<CustomerDetailPage />} />
+                <Route path="/customers/:id/edit" element={<CustomerFormPage />} />
 
-              <Route path="/products" element={<ProductListPage />} />
-              <Route path="/products/new" element={<ProductFormPage />} />
-              <Route path="/products/:id" element={<ProductFormPage />} />
+                <Route path="/products" element={<ProductListPage />} />
+                <Route path="/products/new" element={<ProductFormPage />} />
+                <Route path="/products/:id" element={<ProductFormPage />} />
 
-              <Route path="/challans" element={<ChallanListPage />} />
-              <Route path="/challans/new" element={<ChallanFormPage />} />
-              <Route path="/challans/:id" element={<ChallanDetailPage />} />
+                <Route path="/challans" element={<ChallanListPage />} />
+                <Route path="/challans/new" element={<ChallanFormPage />} />
+                <Route path="/challans/:id" element={<ChallanDetailPage />} />
 
-              <Route path="*" element={<NotFoundPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Route>
             </Route>
-          </Route>
-        </Routes>
-      </AuthProvider>
+          </Routes>
+        </AuthProvider>
+      </ToastProvider>
     </BrowserRouter>
   );
 }

@@ -4,6 +4,7 @@ import * as challansApi from "../../api/challans.api";
 import { Challan, ChallanStatus } from "../../types";
 import { useAuth } from "../../context/AuthContext";
 import { canManageChallans } from "../../utils/permissions";
+import { Spinner } from "../../components/common/Spinner";
 
 export function ChallanListPage() {
   const { user } = useAuth();
@@ -47,7 +48,7 @@ export function ChallanListPage() {
         </select>
       </div>
 
-      {loading && <p>Loading...</p>}
+      {loading && <Spinner label="Loading challans..." />}
       {error && <p className="form-error">{error}</p>}
 
       {!loading && !error && (

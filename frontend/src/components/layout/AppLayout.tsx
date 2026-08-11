@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
+import { PageTransition } from "../common/PageTransition";
 
 export function AppLayout() {
   return (
@@ -9,7 +10,9 @@ export function AppLayout() {
       <div className="app-main">
         <Header />
         <main className="app-content">
-          <Outlet />
+          <PageTransition>
+            <Outlet />
+          </PageTransition>
         </main>
       </div>
     </div>

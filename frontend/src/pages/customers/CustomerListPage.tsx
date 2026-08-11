@@ -4,6 +4,7 @@ import * as customersApi from "../../api/customers.api";
 import { Customer } from "../../types";
 import { useAuth } from "../../context/AuthContext";
 import { canManageCustomers } from "../../utils/permissions";
+import { Spinner } from "../../components/common/Spinner";
 
 export function CustomerListPage() {
   const { user } = useAuth();
@@ -46,7 +47,7 @@ export function CustomerListPage() {
         className="search-input"
       />
 
-      {loading && <p>Loading...</p>}
+      {loading && <Spinner label="Loading customers..." />}
       {error && <p className="form-error">{error}</p>}
 
       {!loading && !error && (

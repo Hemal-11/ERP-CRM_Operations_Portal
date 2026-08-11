@@ -1,9 +1,11 @@
 import { FormEvent, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
 
 export function LoginPage() {
   const { user, login } = useAuth();
+  const { showToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState("");
@@ -22,9 +24,11 @@ export function LoginPage() {
     setSubmitting(true);
     try {
       await login(email, password);
+      showToast(`Welcome back! 🎉`, "success");
       navigate("/", { replace: true });
     } catch {
       setError("Invalid email or password");
+      showToast("Login failed — check your credentials", "error");
     } finally {
       setSubmitting(false);
     }

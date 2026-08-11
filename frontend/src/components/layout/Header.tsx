@@ -1,6 +1,16 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 
+function initials(name?: string) {
+  if (!name) return "?";
+  return name
+    .split(" ")
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
+
 export function Header() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -14,9 +24,12 @@ export function Header() {
     <header className="header">
       <div />
       <div className="header-user">
-        <span>
-          {user?.name} <span className="role-badge">{user?.role}</span>
-        </span>
+        <div className="header-user-info">
+          <span className="avatar-badge">{initials(user?.name)}</span>
+          <span>
+            {user?.name} <span className="role-badge">{user?.role}</span>
+          </span>
+        </div>
         <button type="button" onClick={handleLogout}>
           Log out
         </button>

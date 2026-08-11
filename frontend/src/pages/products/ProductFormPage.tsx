@@ -3,7 +3,9 @@ import { useNavigate, useParams } from "react-router-dom";
 import * as productsApi from "../../api/products.api";
 import { StockMovement } from "../../types";
 import { useAuth } from "../../context/AuthContext";
+import { useToast } from "../../context/ToastContext";
 import { canManageProducts } from "../../utils/permissions";
+import { Spinner } from "../../components/common/Spinner";
 
 interface FormState {
   name: string;
@@ -30,6 +32,7 @@ export function ProductFormPage() {
   const isEdit = Boolean(id);
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { showToast } = useToast();
   const canManage = canManageProducts(user?.role);
 
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
@@ -96,9 +99,11 @@ export function ProductFormPage() {
       const product = id
         ? await productsApi.updateProduct(id, payload)
         : await productsApi.createProduct(payload);
+      showToast(isEdit ? "Product updated ✨" : "Product added 📦", "success");
       navigate(`/products/${product.id}`);
     } catch {
       setError("Failed to save product. Check the fields (SKU must be unique) and try again.");
+      showToast("Failed to save product", "error");
     } finally {
       setSubmitting(false);
     }
@@ -118,14 +123,16 @@ export function ProductFormPage() {
       setAdjustQty("");
       setAdjustReason("");
       await Promise.all([loadProduct(), loadMovements()]);
+      showToast("Stock movement recorded 📊", "success");
     } catch {
       setAdjustError("Adjustment failed (insufficient stock for an OUT movement?).");
+      showToast("Stock adjustment failed", "error");
     } finally {
       setAdjusting(false);
     }
   }
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <Spinner label="Loading product..." />;
 
   return (
     <div>

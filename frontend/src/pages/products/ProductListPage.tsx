@@ -4,6 +4,7 @@ import * as productsApi from "../../api/products.api";
 import { Product } from "../../types";
 import { useAuth } from "../../context/AuthContext";
 import { canManageProducts } from "../../utils/permissions";
+import { Spinner } from "../../components/common/Spinner";
 
 export function ProductListPage() {
   const { user } = useAuth();
@@ -57,7 +58,7 @@ export function ProductListPage() {
         </label>
       </div>
 
-      {loading && <p>Loading...</p>}
+      {loading && <Spinner label="Loading products..." />}
       {error && <p className="form-error">{error}</p>}
 
       {!loading && !error && (

@@ -2,6 +2,8 @@ import { FormEvent, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import * as customersApi from "../../api/customers.api";
 import { CustomerStatus, CustomerType } from "../../types";
+import { useToast } from "../../context/ToastContext";
+import { Spinner } from "../../components/common/Spinner";
 
 interface FormState {
   name: string;
@@ -38,6 +40,7 @@ export function CustomerFormPage() {
   const { id } = useParams<{ id: string }>();
   const isEdit = Boolean(id);
   const navigate = useNavigate();
+  const { showToast } = useToast();
 
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [loading, setLoading] = useState(isEdit);
@@ -92,15 +95,17 @@ export function CustomerFormPage() {
       const customer = id
         ? await customersApi.updateCustomer(id, payload)
         : await customersApi.createCustomer(payload);
+      showToast(isEdit ? "Customer updated ✨" : "Customer added 🎉", "success");
       navigate(`/customers/${customer.id}`);
     } catch {
       setError("Failed to save customer. Check the fields and try again.");
+      showToast("Failed to save customer", "error");
     } finally {
       setSubmitting(false);
     }
   }
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <Spinner label="Loading customer..." />;
 
   return (
     <div>

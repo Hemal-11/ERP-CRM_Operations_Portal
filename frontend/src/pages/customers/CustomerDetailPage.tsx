@@ -3,11 +3,14 @@ import { Link, useParams } from "react-router-dom";
 import * as customersApi from "../../api/customers.api";
 import { Customer } from "../../types";
 import { useAuth } from "../../context/AuthContext";
+import { useToast } from "../../context/ToastContext";
 import { canManageCustomers } from "../../utils/permissions";
+import { Spinner } from "../../components/common/Spinner";
 
 export function CustomerDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { user } = useAuth();
+  const { showToast } = useToast();
   const [customer, setCustomer] = useState<Customer | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -37,14 +40,16 @@ export function CustomerDetailPage() {
       setNote("");
       setFollowUpDate("");
       await reload();
+      showToast("Follow-up added 📝", "success");
     } catch {
       setError("Failed to add follow-up note.");
+      showToast("Failed to add follow-up note", "error");
     } finally {
       setSubmitting(false);
     }
   }
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <Spinner label="Loading customer..." />;
   if (!customer) return <p>Customer not found.</p>;
 
   const canEdit = canManageCustomers(user?.role);

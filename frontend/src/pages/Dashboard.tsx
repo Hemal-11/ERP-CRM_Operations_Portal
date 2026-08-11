@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import * as customersApi from "../api/customers.api";
 import * as productsApi from "../api/products.api";
 import * as challansApi from "../api/challans.api";
+import { AnimatedNumber } from "../components/common/AnimatedNumber";
 
 interface Tiles {
   lowStockProducts: number;
@@ -32,20 +33,23 @@ export function DashboardPage() {
 
   return (
     <div>
-      <h1>Welcome, {user?.name}</h1>
+      <h1>Welcome, {user?.name} 👋</h1>
       <p className="dashboard-role">Role: {user?.role}</p>
 
       <div className="tile-grid">
-        <Link to="/products?lowStockOnly=1" className="tile">
-          <span className="tile-value">{tiles?.lowStockProducts ?? "-"}</span>
+        <Link to="/products" className="tile">
+          <span className="tile-icon">📉</span>
+          <AnimatedNumber value={tiles ? tiles.lowStockProducts : null} />
           <span className="tile-label">Products low on stock</span>
         </Link>
         <Link to="/challans" className="tile">
-          <span className="tile-value">{tiles?.draftChallans ?? "-"}</span>
+          <span className="tile-icon">🧾</span>
+          <AnimatedNumber value={tiles ? tiles.draftChallans : null} />
           <span className="tile-label">Draft challans awaiting confirmation</span>
         </Link>
         <Link to="/customers" className="tile">
-          <span className="tile-value">{tiles?.followUpsDueToday ?? "-"}</span>
+          <span className="tile-icon">⏰</span>
+          <AnimatedNumber value={tiles ? tiles.followUpsDueToday : null} />
           <span className="tile-label">Customer follow-ups due today</span>
         </Link>
       </div>

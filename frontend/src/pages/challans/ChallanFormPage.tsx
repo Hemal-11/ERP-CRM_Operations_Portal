@@ -4,6 +4,7 @@ import * as challansApi from "../../api/challans.api";
 import * as customersApi from "../../api/customers.api";
 import * as productsApi from "../../api/products.api";
 import { Customer, Product } from "../../types";
+import { useToast } from "../../context/ToastContext";
 
 interface LineItem {
   productId: string;
@@ -12,6 +13,7 @@ interface LineItem {
 
 export function ChallanFormPage() {
   const navigate = useNavigate();
+  const { showToast } = useToast();
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [customerId, setCustomerId] = useState("");
@@ -66,9 +68,11 @@ export function ChallanFormPage() {
         customerId,
         validItems.map((item) => ({ productId: item.productId, quantity: Number(item.quantity) }))
       );
+      showToast("Draft challan created 🧾", "success");
       navigate(`/challans/${challan.id}`);
     } catch {
       setError("Failed to create challan. Check product selections and try again.");
+      showToast("Failed to create challan", "error");
     } finally {
       setSubmitting(false);
     }
