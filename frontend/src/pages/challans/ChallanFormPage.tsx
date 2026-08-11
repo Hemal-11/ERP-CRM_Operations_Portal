@@ -68,7 +68,7 @@ export function ChallanFormPage() {
         customerId,
         validItems.map((item) => ({ productId: item.productId, quantity: Number(item.quantity) }))
       );
-      showToast("Draft challan created 🧾", "success");
+      showToast("Draft challan created", "success");
       navigate(`/challans/${challan.id}`);
     } catch {
       setError("Failed to create challan. Check product selections and try again.");

@@ -1,4 +1,5 @@
 import { createContext, ReactNode, useCallback, useContext, useRef, useState } from "react";
+import { CheckCircle2, XCircle, Info } from "lucide-react";
 
 type ToastVariant = "success" | "error" | "info";
 
@@ -14,10 +15,10 @@ interface ToastContextValue {
 
 const ToastContext = createContext<ToastContextValue | undefined>(undefined);
 
-const ICONS: Record<ToastVariant, string> = {
-  success: "✓",
-  error: "✕",
-  info: "ℹ",
+const ICONS: Record<ToastVariant, typeof CheckCircle2> = {
+  success: CheckCircle2,
+  error: XCircle,
+  info: Info,
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -40,12 +41,17 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={{ showToast }}>
       {children}
       <div className="toast-stack" aria-live="polite">
-        {toasts.map((t) => (
-          <div key={t.id} className={`toast toast-${t.variant}`} onClick={() => dismiss(t.id)}>
-            <span className="toast-icon">{ICONS[t.variant]}</span>
-            <span>{t.message}</span>
-          </div>
-        ))}
+        {toasts.map((t) => {
+          const Icon = ICONS[t.variant];
+          return (
+            <div key={t.id} className={`toast toast-${t.variant}`} onClick={() => dismiss(t.id)}>
+              <span className="toast-icon">
+                <Icon />
+              </span>
+              <span>{t.message}</span>
+            </div>
+          );
+        })}
       </div>
     </ToastContext.Provider>
   );

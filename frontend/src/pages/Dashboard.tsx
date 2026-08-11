@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { TrendingDown, ClipboardList, Clock } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import * as customersApi from "../api/customers.api";
 import * as productsApi from "../api/products.api";
@@ -33,22 +34,28 @@ export function DashboardPage() {
 
   return (
     <div>
-      <h1>Welcome, {user?.name} 👋</h1>
+      <h1>Welcome, {user?.name}</h1>
       <p className="dashboard-role">Role: {user?.role}</p>
 
       <div className="tile-grid">
         <Link to="/products" className="tile">
-          <span className="tile-icon">📉</span>
+          <span className="tile-icon">
+            <TrendingDown />
+          </span>
           <AnimatedNumber value={tiles ? tiles.lowStockProducts : null} />
           <span className="tile-label">Products low on stock</span>
         </Link>
         <Link to="/challans" className="tile">
-          <span className="tile-icon">🧾</span>
+          <span className="tile-icon">
+            <ClipboardList />
+          </span>
           <AnimatedNumber value={tiles ? tiles.draftChallans : null} />
           <span className="tile-label">Draft challans awaiting confirmation</span>
         </Link>
         <Link to="/customers" className="tile">
-          <span className="tile-icon">⏰</span>
+          <span className="tile-icon">
+            <Clock />
+          </span>
           <AnimatedNumber value={tiles ? tiles.followUpsDueToday : null} />
           <span className="tile-label">Customer follow-ups due today</span>
         </Link>

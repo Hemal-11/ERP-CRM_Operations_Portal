@@ -40,7 +40,7 @@ export function CustomerDetailPage() {
       setNote("");
       setFollowUpDate("");
       await reload();
-      showToast("Follow-up added 📝", "success");
+      showToast("Follow-up added", "success");
     } catch {
       setError("Failed to add follow-up note.");
       showToast("Failed to add follow-up note", "error");

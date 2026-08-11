@@ -99,7 +99,7 @@ export function ProductFormPage() {
       const product = id
         ? await productsApi.updateProduct(id, payload)
         : await productsApi.createProduct(payload);
-      showToast(isEdit ? "Product updated ✨" : "Product added 📦", "success");
+      showToast(isEdit ? "Product updated" : "Product added", "success");
       navigate(`/products/${product.id}`);
     } catch {
       setError("Failed to save product. Check the fields (SKU must be unique) and try again.");
@@ -123,7 +123,7 @@ export function ProductFormPage() {
       setAdjustQty("");
       setAdjustReason("");
       await Promise.all([loadProduct(), loadMovements()]);
-      showToast("Stock movement recorded 📊", "success");
+      showToast("Stock movement recorded", "success");
     } catch {
       setAdjustError("Adjustment failed (insufficient stock for an OUT movement?).");
       showToast("Stock adjustment failed", "error");

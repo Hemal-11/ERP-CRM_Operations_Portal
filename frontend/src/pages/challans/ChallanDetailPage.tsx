@@ -34,7 +34,7 @@ export function ChallanDetailPage() {
     try {
       await challansApi.confirmChallan(id);
       await reload();
-      showToast("Challan confirmed — stock updated ✅", "success");
+      showToast("Challan confirmed — stock updated", "success");
     } catch (err: unknown) {
       const message =
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ??

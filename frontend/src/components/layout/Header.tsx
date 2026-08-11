@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { LogOut } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
 function initials(name?: string) {
@@ -31,6 +32,7 @@ export function Header() {
           </span>
         </div>
         <button type="button" onClick={handleLogout}>
+          <LogOut size={14} style={{ marginRight: 6, verticalAlign: -2 }} />
           Log out
         </button>
       </div>

@@ -95,7 +95,7 @@ export function CustomerFormPage() {
       const customer = id
         ? await customersApi.updateCustomer(id, payload)
         : await customersApi.createCustomer(payload);
-      showToast(isEdit ? "Customer updated ✨" : "Customer added 🎉", "success");
+      showToast(isEdit ? "Customer updated" : "Customer added", "success");
       navigate(`/customers/${customer.id}`);
     } catch {
       setError("Failed to save customer. Check the fields and try again.");

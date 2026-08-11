@@ -24,7 +24,7 @@ export function LoginPage() {
     setSubmitting(true);
     try {
       await login(email, password);
-      showToast(`Welcome back! 🎉`, "success");
+      showToast("Signed in successfully", "success");
       navigate("/", { replace: true });
     } catch {
       setError("Invalid email or password");
@@ -37,7 +37,10 @@ export function LoginPage() {
   return (
     <div className="auth-page">
       <form className="auth-card" onSubmit={handleSubmit}>
-        <h1>Fundsroom ERP</h1>
+        <div className="auth-brand">
+          <span className="auth-brand-mark">FR</span>
+          <h1>Fundsroom ERP</h1>
+        </div>
         <p className="auth-subtitle">Sign in to the operations portal</p>
 
         <label>
