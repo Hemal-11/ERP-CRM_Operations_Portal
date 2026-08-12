@@ -28,7 +28,6 @@ export function AnimatedNumber({ value, durationMs = 700 }: AnimatedNumberProps)
     }
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 
   if (value === null) return <span className="tile-value tile-value-placeholder">–</span>;

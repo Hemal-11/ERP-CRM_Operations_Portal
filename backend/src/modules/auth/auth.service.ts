@@ -29,7 +29,6 @@ export async function login({ email, password }: LoginInput) {
   };
 }
 
-// Intended for an Admin-only "create user" endpoint (TODO: wire route + permission check).
 export async function createUser(input: CreateUserInput) {
   const existing = await prisma.user.findUnique({ where: { email: input.email } });
   if (existing) {

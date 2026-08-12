@@ -73,7 +73,6 @@ export function ProductFormPage() {
       .catch(() => setError("Failed to load product"))
       .finally(() => setLoading(false));
     loadMovements();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {

@@ -27,7 +27,6 @@ export function CustomerDetailPage() {
   useEffect(() => {
     setLoading(true);
     reload()?.finally(() => setLoading(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   async function handleAddFollowUp(e: FormEvent) {

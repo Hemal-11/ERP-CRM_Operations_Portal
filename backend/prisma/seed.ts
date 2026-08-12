@@ -140,19 +140,15 @@ async function main() {
     });
   }
 
-  // eslint-disable-next-line no-console
   console.log("Seeded users (email / password):");
   for (const user of SEED_USERS) {
-    // eslint-disable-next-line no-console
     console.log(`  ${user.role.padEnd(10)} ${user.email} / ${user.password}`);
   }
-  // eslint-disable-next-line no-console
   console.log(`Seeded ${customers.length} customers, ${products.length} products, and demo challans.`);
 }
 
 main()
   .catch((err) => {
-    // eslint-disable-next-line no-console
     console.error(err);
     process.exit(1);
   })

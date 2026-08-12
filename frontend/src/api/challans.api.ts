@@ -45,3 +45,15 @@ export async function cancelChallan(id: string) {
   const { data } = await apiClient.post<ApiItemResponse<Challan>>(`/challans/${id}/cancel`);
   return data.data;
 }
+
+export async function downloadInvoicePdf(id: string, challanNumber: string) {
+  const response = await apiClient.get(`/challans/${id}/invoice`, { responseType: "blob" });
+  const url = window.URL.createObjectURL(new Blob([response.data], { type: "application/pdf" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${challanNumber}.pdf`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.URL.revokeObjectURL(url);
+}

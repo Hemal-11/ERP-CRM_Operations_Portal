@@ -9,7 +9,6 @@ export function notFoundHandler(req: Request, res: Response) {
   });
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function errorHandler(err: unknown, _req: Request, res: Response, _next: NextFunction) {
   if (err instanceof ApiError) {
     return res.status(err.statusCode).json({
@@ -31,7 +30,6 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
     }
   }
 
-  // eslint-disable-next-line no-console
   console.error(err);
   return res.status(500).json({
     success: false,

@@ -14,6 +14,7 @@ const canManage = authorize(Role.ADMIN, Role.SALES);
 
 challanRouter.get("/", validate({ query: listChallansQuerySchema }), challanController.listChallans);
 challanRouter.get("/:id", challanController.getChallan);
+challanRouter.get("/:id/invoice", challanController.downloadInvoice);
 challanRouter.post("/", canManage, validate({ body: createChallanSchema }), challanController.createChallan);
 challanRouter.put(
   "/:id",

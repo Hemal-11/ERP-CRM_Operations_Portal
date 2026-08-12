@@ -21,7 +21,7 @@ export const listProductsQuerySchema = paginationSchema.extend({
 });
 
 // Manual stock adjustment, e.g. warehouse correcting a count or recording inbound stock.
-// Sales-driven OUT movements from confirmed challans are created internally by the challan service (TODO).
+// Challan-driven OUT movements are created internally by the challan service, not through this endpoint.
 export const createStockMovementSchema = z.object({
   quantityChanged: z.coerce.number().int().positive(),
   movementType: z.nativeEnum(MovementType),

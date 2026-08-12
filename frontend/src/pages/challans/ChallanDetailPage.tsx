@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { Download } from "lucide-react";
 import * as challansApi from "../../api/challans.api";
 import { Challan } from "../../types";
 import { useAuth } from "../../context/AuthContext";
@@ -15,6 +16,7 @@ export function ChallanDetailPage() {
   const [loading, setLoading] = useState(true);
   const [actionError, setActionError] = useState<string | null>(null);
   const [acting, setActing] = useState(false);
+  const [downloading, setDownloading] = useState(false);
 
   function reload() {
     if (!id) return Promise.resolve();
@@ -24,7 +26,6 @@ export function ChallanDetailPage() {
   useEffect(() => {
     setLoading(true);
     reload().finally(() => setLoading(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   async function handleConfirm() {
@@ -65,6 +66,18 @@ export function ChallanDetailPage() {
     }
   }
 
+  async function handleDownloadInvoice() {
+    if (!id || !challan) return;
+    setDownloading(true);
+    try {
+      await challansApi.downloadInvoicePdf(id, challan.challanNumber);
+    } catch {
+      showToast("Failed to download invoice", "error");
+    } finally {
+      setDownloading(false);
+    }
+  }
+
   if (loading) return <Spinner label="Loading challan..." />;
   if (!challan) return <p>Challan not found.</p>;
 
@@ -81,7 +94,13 @@ export function ChallanDetailPage() {
           <h1>{challan.challanNumber}</h1>
           <p>{challan.customer?.name}</p>
         </div>
-        <span className={`status-badge status-${challan.status.toLowerCase()}`}>{challan.status}</span>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+          <span className={`status-badge status-${challan.status.toLowerCase()}`}>{challan.status}</span>
+          <button type="button" className="btn-secondary" onClick={handleDownloadInvoice} disabled={downloading}>
+            <Download size={14} style={{ marginRight: 6, verticalAlign: -2 }} />
+            {downloading ? "Preparing..." : "Download Invoice"}
+          </button>
+        </div>
       </div>
 
       {canManage && challan.status === "DRAFT" && (

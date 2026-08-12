@@ -279,6 +279,22 @@
           "request": { "method": "GET", "url": "{{baseUrl}}/challans/{{challanId}}" }
         },
         {
+          "name": "Download invoice (PDF)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type is application/pdf', () => pm.response.to.have.header('Content-Type', 'application/pdf'));"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": "{{baseUrl}}/challans/{{challanId}}/invoice" }
+        },
+        {
           "name": "Update challan (Draft only)",
           "request": {
             "method": "PUT",

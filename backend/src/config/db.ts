@@ -2,7 +2,6 @@ import { PrismaClient } from "@prisma/client";
 
 // Reused across hot reloads in dev so `tsx watch` doesn't exhaust DB connections.
 declare global {
-  // eslint-disable-next-line no-var
   var __prisma: PrismaClient | undefined;
 }
 

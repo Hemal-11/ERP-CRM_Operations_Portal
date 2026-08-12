@@ -1,7 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { LayoutDashboard, Users, Package, FileText } from "lucide-react";
 
-// TODO: filter items by useAuth().user.role once per-module role restrictions are finalized.
 const NAV_ITEMS = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
   { to: "/customers", label: "Customers", icon: Users },

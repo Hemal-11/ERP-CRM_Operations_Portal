@@ -1,8 +1,15 @@
 # Mini ERP + CRM Operations Portal
 
 A small ERP/CRM system for a wholesale/distribution company: customers (CRM),
-products & inventory, sales challans with stock-aware confirmation, and
-role-based access for Admin / Sales / Warehouse / Accounts teams.
+products & inventory, sales challans with stock-aware confirmation and PDF
+invoice export, and role-based access for Admin / Sales / Warehouse /
+Accounts teams.
+
+> **Looking for a deep dive?** [docs/CODE_WALKTHROUGH.pdf](docs/CODE_WALKTHROUGH.pdf)
+> is a 126-page, file-by-file walkthrough of the entire codebase — every
+> backend module, every frontend page/component, the Prisma schema, and every
+> config file, each with its full source and a section explaining what it
+> does and why.
 
 ## Contents
 
@@ -25,6 +32,7 @@ fundsroom_assessment/
 ├── backend/     Express + TypeScript + Prisma (PostgreSQL) REST API
 ├── frontend/    React + Vite + TypeScript admin UI
 ├── postman/     Postman collection + environment
+├── docs/        Full code-walkthrough PDF (CODE_WALKTHROUGH.pdf)
 └── docker-compose.yml   Postgres, backend, and frontend for local Docker use
 ```
 
@@ -201,6 +209,7 @@ All endpoints (base path `/api`):
 | GET | `/challans` | any authenticated | Paginated, `status`/`customerId` filters |
 | POST | `/challans` | Admin, Sales | Creates as `DRAFT`; snapshots product name/SKU/price per line |
 | GET | `/challans/:id` | any authenticated | |
+| GET | `/challans/:id/invoice` | any authenticated | Streams a generated PDF invoice (`application/pdf`) |
 | PUT | `/challans/:id` | Admin, Sales | Draft only |
 | POST | `/challans/:id/confirm` | Admin, Sales | Atomically deducts stock per line; 400 if any line has insufficient stock |
 | POST | `/challans/:id/cancel` | Admin, Sales | Draft → cancelled is a plain status flip; Confirmed → cancelled **restores stock** with compensating IN movements |
@@ -229,6 +238,15 @@ status.
   compensating `IN` movement (reason: `"Challan <number> cancelled - stock
   restored"`), so the movement ledger shows both the original deduction and
   its reversal rather than silently rewinding history.
+- **Invoice PDF export** (bonus feature): `GET /api/challans/:id/invoice`
+  streams a PDF built with [pdfkit](https://pdfkit.org/) from the challan's
+  own snapshot data — customer details, line items, quantities, unit prices,
+  and grand total — so the PDF matches what was actually confirmed even if
+  the customer or product records changed afterwards. The title reflects
+  status (`TAX INVOICE` for Confirmed, `PROFORMA INVOICE (DRAFT)` for Draft,
+  `INVOICE (CANCELLED)` for Cancelled). The frontend's "Download Invoice"
+  button on the challan detail page fetches it as a blob (since the request
+  needs the `Authorization` header) and triggers a browser download.
 
 ## Deployment guide (Render / Vercel / Neon)
 
@@ -288,9 +306,9 @@ the path to deploy for free without spending anything:
   under concurrent challan creation. A Postgres sequence or a `SELECT ... FOR
   UPDATE` on a counter row would close this gap; not done here since it's
   outside this assessment's expected concurrency scale.
-- **No PDF export, S3 image upload, or GitHub Actions pipeline** — these were
-  explicitly listed as bonus/optional in the spec and weren't built to keep
-  scope to the core modules.
+- **No S3 image upload or GitHub Actions pipeline** — these were explicitly
+  listed as bonus/optional in the spec and weren't built to keep scope to the
+  core modules. (Invoice PDF export *is* implemented — see below.)
 - **No automated test suite** (unit/integration tests) — verification for
   this submission was done via direct API smoke tests against a real
   Postgres instance, a full Playwright browser pass through every module,

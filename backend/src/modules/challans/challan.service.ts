@@ -4,6 +4,10 @@ import { ApiError } from "../../utils/ApiError";
 import { buildPaginationMeta, toSkipTake } from "../../utils/pagination";
 import { CreateChallanInput, ListChallansQuery, UpdateChallanInput } from "./challan.validation";
 
+export type ChallanWithRelations = Prisma.ChallanGetPayload<{
+  include: { customer: true; items: true; createdBy: { select: { id: true; name: true } } };
+}>;
+
 async function generateChallanNumber(tx: Prisma.TransactionClient) {
   const year = new Date().getFullYear();
   const count = await tx.challan.count();
