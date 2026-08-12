@@ -31,7 +31,6 @@ mini-erp-crm/
 ├── backend/            Express + TypeScript + Prisma (PostgreSQL) REST API
 ├── frontend/           React 18 + Vite + TypeScript Admin Dashboard
 ├── postman/            Postman API Collection + Environment configuration
-├── docs/               Codebase Architecture & Walkthrough PDF
 ├── render.yaml         Render Blueprint configuration
 └── docker-compose.yml  Production multi-container orchestration
 ```
