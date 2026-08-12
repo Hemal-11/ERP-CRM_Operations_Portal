@@ -5,9 +5,6 @@ products & inventory, sales challans with stock-aware confirmation and PDF
 invoice export, and role-based access for Admin / Sales / Warehouse /
 Accounts teams.
 
-> **Looking for a deep dive?** [docs/CODE_WALKTHROUGH.pdf](docs/CODE_WALKTHROUGH.pdf)
-> is a comprehensive, file-by-file walkthrough of the entire codebase — every
-> backend module, every frontend component, the Prisma schema, and configuration options.
 
 ---
 
@@ -34,7 +31,6 @@ mini-erp-crm/
 ├── backend/            Express + TypeScript + Prisma (PostgreSQL) REST API
 ├── frontend/           React 18 + Vite + TypeScript Admin Dashboard
 ├── postman/            Postman API Collection + Environment configuration
-├── docs/               Codebase Architecture & Walkthrough PDF
 ├── render.yaml         Render Blueprint configuration
 └── docker-compose.yml  Production multi-container orchestration
 ```
