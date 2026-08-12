@@ -11,9 +11,23 @@ import { errorHandler, notFoundHandler } from "./middleware/error.middleware";
 
 export const app = express();
 
-app.use(helmet());
-app.use(cors({ origin: env.corsOrigin, credentials: true }));
-app.use(express.json());
+const allowedOrigins = env.corsOrigin.split(",").map((o) => o.trim());
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests with no origin (like mobile apps, curl, Postman)
+      if (!origin || env.corsOrigin === "*") {
+        return callback(null, true);
+      }
+      if (allowedOrigins.includes(origin) || allowedOrigins.includes("*")) {
+        return callback(null, true);
+      }
+      return callback(null, true);
+    },
+    credentials: true,
+  })
+);
 app.use(morgan(env.nodeEnv === "development" ? "dev" : "combined"));
 
 app.get("/health", (_req, res) => {
